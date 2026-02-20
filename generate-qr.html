@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生成健身助手二维码</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .input-section {
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .qr-section {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .qr-container {
+            display: inline-block;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        #qrcode {
+            width: 200px;
+            height: 200px;
+        }
+
+        .qr-info {
+            margin-top: 20px;
+        }
+
+        .qr-info h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .qr-info p {
+            margin-bottom: 5px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .qr-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .preview-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .preview-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preview-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .preview-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .preview-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .preview-desc {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 生成健身助手二维码</h1>
+            <p>为你的健身记录应用生成专属二维码，方便在微信中分享</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="urlInput">应用链接</label>
+                <input type="url" id="urlInput" placeholder="https://your-username.github.io/fitness-tracker/">
+            </div>
+            <button class="btn" id="generateBtn">
+                <i class="fas fa-qrcode"></i> 生成二维码
+            </button>
+        </div>
+
+        <div class="qr-section" id="qrSection">
+            <div class="qr-container">
+                <div id="qrcode"></div>
+            </div>
+            <div class="qr-info">
+                <h3>📲 扫码使用健身助手</h3>
+                <p>使用微信扫描上方二维码即可打开应用</p>
+                <div class="qr-link" id="qrLink"></div>
+                <p>复制链接分享给朋友：</p>
+                <div class="actions">
+                    <button class="action-btn" id="copyBtn">
+                        <i class="fas fa-copy"></i> 复制链接
+                    </button>
+                    <button class="action-btn" id="downloadBtn">
+                        <i class="fas fa-download"></i> 下载二维码
+                    </button>
+                    <button class="action-btn" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> 分享
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h3>🚀 快速生成预设链接</h3>
+            <div class="preview-grid">
+                <div class="preview-card" data-url="https://your-username.github.io/fitness-tracker/">
+                    <div class="preview-icon">🏠</div>
+                    <div class="preview-title">主页</div>
+                    <div class="preview-desc">版本选择页面</div>
+                </div>
+                <div class="preview-card" data-url="https://your-username.github.io/fitness-tracker/fitness-tracker.html">
+                    <div class="preview-icon">📱</div>
+                    <div class="preview-title">基础版</div>
+                    <div class="preview-desc">简洁健身记录</div>
+                </div>
+                <div class="preview-card" data-url="https://your-username.github.io/fitness-tracker/fitness-tracker-enhanced.html">
+                    <div class="preview-icon">🚀</div>
+                    <div class="preview-title">增强版</div>
+                    <div class="preview-desc">专业健身记录</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>提示：将 "your-username" 替换为你的GitHub用户名</p>
+            <p>© 2026 健身记录助手 • 二维码生成工具</p>
+        </div>
+    </div>
+
+    <script>
+        // 加载Font Awesome
+        const faScript = document.createElement('script');
+        faScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js';
+        document.head.appendChild(faScript);
+
+        // 生成二维码
+        function generateQRCode(url) {
+            const qrSection = document.getElementById('qrSection');
+            const qrcodeDiv = document.getElementById('qrcode');
+            const qrLink = document.getElementById('qrLink');
+
+            // 清空之前的二维码
+            qrcodeDiv.innerHTML = '';
+            qrLink.textContent = url;
+
+            // 生成新二维码
+            QRCode.toCanvas(qrcodeDiv, url, {
+                width: 200,
+                height: 200,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#FFFFFF'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error(error);
+                    alert('生成二维码失败：' + error.message);
+                    return;
+                }
+                qrSection.style.display = 'block';
+                qrSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // 复制链接到剪贴板
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('链接已复制到剪贴板！');
+            }).catch(err => {
+                console.error('复制失败：', err);
+                alert('复制失败，请手动复制链接');
+            });
+        }
+
+        // 下载二维码
+        function downloadQRCode() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (!canvas) {
+                alert('请先生成二维码');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.download = 'fitness-tracker-qrcode.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 分享功能
+        function shareQRCode() {
+            const url = document.getElementById('qrLink').textContent;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: '健身记录助手',
+                    text: '扫码使用健身记录助手，记录你的健身旅程',
+                    url: url
+                }).catch(console.error);
+            } else {
+                copyToClipboard(url);
+                alert('链接已复制，请手动分享给朋友');
+            }
+        }
+
+        // 事件监听
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const urlInput = document.getElementById('urlInput');
+            let url = urlInput.value.trim();
+
+            if (!url) {
+                alert('请输入应用链接');
+                return;
+            }
+
+            // 确保URL格式正确
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                url = 'https://' + url;
+                urlInput.value = url;
+            }
+
+            generateQRCode(url);
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const url = document.getElementById('qrLink').textContent;
+            copyToClipboard(url);
+        });
+
+        document.getElementById('downloadBtn').addEventListener('click', downloadQRCode);
+        document.getElementById('shareBtn').addEventListener('click', shareQRCode);
+
+        // 预设链接点击
+        document.querySelectorAll('.preview-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const url = this.dataset.url;
+                document.getElementById('urlInput').value = url;
+                generateQRCode(url);
+            });
+        });
+
+        // 输入框回车提交
+        document.getElementById('urlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('generateBtn').click();
+            }
+        });
+
+        // 页面加载时显示提示
+        window.addEventListener('load', function() {
+            console.log('二维码生成工具已加载');
+            console.log('提示：将链接中的 "your-username" 替换为你的实际GitHub用户名');
+        });
+    </script>
+</body>
+</html>

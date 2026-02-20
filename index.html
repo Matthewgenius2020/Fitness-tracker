@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身记录助手 - 选择版本</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .version-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .version-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .version-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .version-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .version-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .version-desc {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .version-features {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .version-features li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .version-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .qr-section {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .qr-section h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            margin: 0 auto 15px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-desc {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .version-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏋️ 健身记录助手</h1>
+            <p>选择适合你的版本开始记录健身旅程</p>
+        </div>
+
+        <div class="version-cards">
+            <div class="version-card" onclick="window.location.href='fitness-tracker.html'">
+                <div class="version-icon">📱</div>
+                <div class="version-title">基础版</div>
+                <div class="version-desc">
+                    简洁易用的健身记录工具，包含核心功能
+                </div>
+                <ul class="version-features">
+                    <li>体重身高记录与BMI计算</li>
+                    <li>3种训练项目打卡</li>
+                    <li>本周/本月统计</li>
+                    <li>本地数据存储</li>
+                    <li>移动端优化</li>
+                </ul>
+                <a href="fitness-tracker.html" class="btn">使用基础版</a>
+            </div>
+
+            <div class="version-card" onclick="window.location.href='fitness-tracker-enhanced.html'">
+                <div class="version-icon">🚀</div>
+                <div class="version-title">增强版</div>
+                <div class="version-desc">
+                    功能全面的专业健身记录系统
+                </div>
+                <ul class="version-features">
+                    <li>所有基础版功能</li>
+                    <li>训练历史记录</li>
+                    <li>进度可视化图表</li>
+                    <li>周数据自动重置</li>
+                    <li>数据导出功能</li>
+                    <li>高级统计报表</li>
+                </ul>
+                <a href="fitness-tracker-enhanced.html" class="btn">使用增强版</a>
+            </div>
+        </div>
+
+        <div class="qr-section">
+            <h3>📱 微信扫码打开</h3>
+            <div class="qr-code">
+                <!-- 二维码将在这里显示 -->
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #333; font-size: 14px; text-align: center;">
+                    部署后生成二维码<br>
+                    扫描即可在微信中打开
+                </div>
+            </div>
+            <p class="qr-desc">
+                使用微信扫描二维码，即可在微信内直接打开应用
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>数据存储在本地浏览器中 • 无需注册登录 • 完全免费使用</p>
+            <p>© 2026 健身记录助手 • 专为移动端优化</p>
+        </div>
+    </div>
+
+    <script>
+        // 检测微信浏览器
+        if (/MicroMessenger/i.test(navigator.userAgent)) {
+            console.log('在微信中打开');
+            document.querySelector('.qr-desc').innerHTML =
+                '当前已在微信中打开，点击上方按钮即可开始使用';
+        }
+
+        // 添加点击效果
+        document.querySelectorAll('.version-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const link = this.querySelector('a').href;
+                window.location.href = link;
+            });
+        });
+    </script>
+</body>
+</html>

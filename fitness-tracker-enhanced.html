@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>健身记录助手 - 专业版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 25px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            position: relative;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .date-display {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .bmi-indicator {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .bmi-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .bmi-status {
+            font-size: 14px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-field {
+            flex: 1;
+        }
+
+        .input-field label {
+            display: block;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .input-field input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .workout-section {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .workout-cards {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .workout-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .workout-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .workout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .workout-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workout-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .time-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .time-input input {
+            width: 80px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            background: white;
+        }
+
+        .time-unit {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .stats-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .stats-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: #e0e0e0;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stats-grid-small {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-small {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-small .value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-small .label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .history-btn {
+            margin-top: 20px;
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .history-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .progress-section {
+            margin-top: 25px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .input-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .stats-grid-small {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .date-display {
+                position: static;
+                margin-top: 10px;
+                display: inline-block;
+            }
+        }
+
+        .success-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 400px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: #f0f0f0;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-date {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .history-workout {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .history-time {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            background: #ff6b6b;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            background: #ff5252;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏋️ 健身记录助手</h1>
+            <p>记录你的健身旅程，见证每一次进步</p>
+            <div class="date-display" id="currentDate"></div>
+        </div>
+
+        <div class="stats-card">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">当前体重</div>
+                    <div class="stat-value" id="currentWeight">65.0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">身高</div>
+                    <div class="stat-value" id="currentHeight">175.0</div>
+                </div>
+            </div>
+            <div class="bmi-indicator">
+                <div class="bmi-value" id="bmiValue">21.2</div>
+                <div class="bmi-status" id="bmiStatus">健康体重</div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="input-row">
+                <div class="input-field">
+                    <label for="weightInput"><i class="fas fa-weight"></i> 体重 (kg)</label>
+                    <input type="number" id="weightInput" placeholder="请输入体重" step="0.1" value="65.0">
+                </div>
+                <div class="input-field">
+                    <label for="heightInput"><i class="fas fa-ruler-vertical"></i> 身高 (cm)</label>
+                    <input type="number" id="heightInput" placeholder="请输入身高" step="0.1" value="175.0">
+                </div>
+            </div>
+            <button class="btn" id="updateBtn">
+                <i class="fas fa-sync-alt"></i> 更新身体数据
+            </button>
+        </div>
+
+        <div class="workout-section">
+            <div class="section-title">
+                <i class="fas fa-dumbbell"></i> 今日打卡
+            </div>
+
+            <div class="workout-cards">
+                <div class="workout-card" data-workout="gym">
+                    <div class="workout-header">
+                        <div class="workout-name">
+                            <div class="workout-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            健身房
+                        </div>
+                        <div class="time-input">
+                            <input type="number" id="gymTime" placeholder="0" min="0" max="300">
+                            <span class="time-unit">分钟</span>
+                        </div>
+                    </div>
+                    <button class="btn record-btn" data-workout="gym">
+                        <i class="fas fa-check-circle"></i> 记录训练
+                    </button>
+                </div>
+
+                <div class="workout-card" data-workout="plank">
+                    <div class="workout-header">
+                        <div class="workout-name">
+                            <div class="workout-icon">
+                                <i class="fas fa-stopwatch"></i>
+                            </div>
+                            平板支撑
+                        </div>
+                        <div class="time-input">
+                            <input type="number" id="plankTime" placeholder="0" min="0" max="600">
+                            <span class="time-unit">秒</span>
+                        </div>
+                    </div>
+                    <button class="btn record-btn" data-workout="plank">
+                        <i class="fas fa-check-circle"></i> 记录训练
+                    </button>
+                </div>
+
+                <div class="workout-card" data-workout="squat">
+                    <div class="workout-header">
+                        <div class="workout-name">
+                            <div class="workout-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            靠墙深蹲
+                        </div>
+                        <div class="time-input">
+                            <input type="number" id="squatTime" placeholder="0" min="0" max="600">
+                            <span class="time-unit">秒</span>
+                        </div>
+                    </div>
+                    <button class="btn record-btn" data-workout="squat">
+                        <i class="fas fa-check-circle"></i> 记录训练
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="section-title">
+                <i class="fas fa-chart-line"></i> 本周进度
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span>健身房训练</span>
+                    <span id="gymProgressText">0/300 分钟</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="gymProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span>核心训练</span>
+                    <span id="coreProgressText">0/1800 秒</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="coreProgress" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="section-title">
+                <i class="fas fa-chart-bar"></i> 训练统计
+            </div>
+
+            <div class="stats-tabs">
+                <button class="tab active" data-period="week">本周</button>
+                <button class="tab" data-period="month">本月</button>
+            </div>
+
+            <div class="stats-grid-small" id="weekStats">
+                <div class="stat-small">
+                    <div class="value" id="weekGym">0</div>
+                    <div class="label">健身房(分钟)</div>
+                </div>
+                <div class="stat-small">
+                    <div class="value" id="weekPlank">0</div>
+                    <div class="label">平板支撑(秒)</div>
+                </div>
+                <div class="stat-small">
+                    <div class="value" id="weekSquat">0</div>
+                    <div class="label">靠墙深蹲(秒)</div>
+                </div>
+            </div>
+
+            <div class="stats-grid-small" id="monthStats" style="display: none;">
+                <div class="stat-small">
+                    <div class="value" id="monthGym">0</div>
+                    <div class="label">健身房(分钟)</div>
+                </div>
+                <div class="stat-small">
+                    <div class="value" id="monthPlank">0</div>
+                    <div class="label">平板支撑(秒)</div>
+                </div>
+                <div class="stat-small">
+                    <div class="value" id="monthSquat">0</div>
+                    <div class="label">靠墙深蹲(秒)</div>
+                </div>
+            </div>
+
+            <button class="btn history-btn" id="historyBtn">
+                <i class="fas fa-history"></i> 查看历史记录
+            </button>
+            <button class="btn reset-btn" id="resetBtn">
+                <i class="fas fa-redo"></i> 重置本周数据
+            </button>
+        </div>
+
+        <div class="footer">
+            <p>数据存储在本地浏览器中 • 刷新页面不会丢失数据</p>
+            <p>© 2026 健身记录助手 • 专为微信优化</p>
+        </div>
+    </div>
+
+    <!-- 历史记录模态框 -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">📊 训练历史记录</div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- 历史记录会动态插入到这里 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化数据
+        let userData = {
+            weight: 65.0,
+            height: 175.0,
+            workouts: {
+                gym: { today: 0, week: 0, month: 0, history: [] },
+                plank: { today: 0, week: 0, month: 0, history: [] },
+                squat: { today: 0, week: 0, month: 0, history: [] }
+            },
+            lastUpdated: new Date().toISOString(),
+            weekStart: getWeekStartDate()
+        };
+
+        // 获取本周开始日期
+        function getWeekStartDate() {
+            const now = new Date();
+            const day = now.getDay();
+            const diff = now.getDate() - day + (day === 0 ? -6 : 1); // 周一开始
+            const weekStart = new Date(now.setDate(diff));
+            weekStart.setHours(0, 0, 0, 0);
+            return weekStart.toISOString();
+        }
+
+        // 检查是否需要重置周数据
+        function checkWeekReset() {
+            const now = new Date();
+            const weekStart = new Date(userData.weekStart);
+            const diffTime = now - weekStart;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays >= 7) {
+                // 重置周数据
+                userData.workouts.gym.week = 0;
+                userData.workouts.plank.week = 0;
+                userData.workouts.squat.week = 0;
+                userData.weekStart = getWeekStartDate();
+                saveData();
+                showSuccessMessage('新的一周开始！周数据已重置');
+            }
+        }
+
+        // 从本地存储加载数据
+        function loadData() {
+            const saved = localStorage.getItem('fitnessTrackerData');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                userData = { ...userData, ...parsed };
+
+                // 确保历史记录数组存在
+                if (!userData.workouts.gym.history) userData.workouts.gym.history = [];
+                if (!userData.workouts.plank.history) userData.workouts.plank.history = [];
+                if (!userData.workouts.squat.history) userData.workouts.squat.history = [];
+            }
+
+            checkWeekReset();
+            updateDisplay();
+        }
+
+        // 保存数据到本地存储
+        function saveData() {
+            localStorage.setItem('fitnessTrackerData', JSON.stringify(userData));
+        }
+
+        // 计算BMI
+        function calculateBMI(weight, height) {
+            const heightInMeters = height / 100;
+            return (weight / (heightInMeters * heightInMeters)).toFixed(1);
+        }
+
+        // 获取BMI状态
+        function getBMIStatus(bmi) {
+            if (bmi < 18.5) return '体重过轻';
+            if (bmi < 24) return '健康体重';
+            if (bmi < 28) return '超重';
+            return '肥胖';
+        }
+
+        // 更新显示
+        function updateDisplay() {
+            // 更新日期显示
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+
+            // 更新身体数据
+            document.getElementById('currentWeight').textContent = userData.weight.toFixed(1);
+            document.getElementById('currentHeight').textContent = userData.height.toFixed(1);
+
+            // 计算并显示BMI
+            const bmi = calculateBMI(userData.weight, userData.height);
+            const bmiStatus = getBMIStatus(bmi);
+            document.getElementById('bmiValue').textContent = bmi;
+            document.getElementById('bmiStatus').textContent = bmiStatus;
+
+            // 更新输入框
+            document.getElementById('weightInput').value = userData.weight;
+            document.getElementById('heightInput').value = userData.height;
+
+            // 更新今日训练输入框
+            document.getElementById('gymTime').value = userData.workouts.gym.today || '';
+            document.getElementById('plankTime').value = userData.workouts.plank.today || '';
+            document.getElementById('squatTime').value = userData.workouts.squat.today || '';
+
+            // 更新统计
+            document.getElementById('weekGym').textContent = userData.workouts.gym.week;
+            document.getElementById('weekPlank').textContent = userData.workouts.plank.week;
+            document.getElementById('weekSquat').textContent = userData.workouts.squat.week;
+
+            document.getElementById('monthGym').textContent = userData.workouts.gym.month;
+            document.getElementById('monthPlank').textContent = userData.workouts.plank.month;
+            document.getElementById('monthSquat').textContent = userData.workouts.squat.month;
+
+            // 更新进度条
+            const gymProgress = Math.min(userData.workouts.gym.week / 300 * 100, 100);
+            const coreProgress = Math.min((userData.workouts.plank.week + userData.workouts.squat.week) / 1800 * 100, 100);
+
+            document.getElementById('gymProgress').style.width = gymProgress + '%';
+            document.getElementById('coreProgress').style.width = coreProgress + '%';
+
+            document.getElementById('gymProgressText').textContent =
+                `${userData.workouts.gym.week}/300 分钟`;
+            document.getElementById('coreProgressText').textContent =
+                `${userData.workouts.plank.week + userData.workouts.squat.week}/1800 秒`;
+        }
+
+        // 显示成功消息
+        function showSuccessMessage(message) {
+            const msg = document.createElement('div');
+            msg.className = 'success-message';
+            msg.textContent = message;
+            document.body.appendChild(msg);
+            setTimeout(() => {
+                if (msg.parentNode) {
+                    msg.parentNode.removeChild(msg);
+                }
+            }, 3000);
+        }
+
+        // 显示历史记录
+        function showHistory() {
+            const modal = document.getElementById('historyModal');
+            const list = document.getElementById('historyList');
+
+            // 清空现有内容
+            list.innerHTML = '';
+
+            // 收集所有历史记录
+            const allHistory = [];
+
+            ['gym', 'plank', 'squat'].forEach(workout => {
+                userData.workouts[workout].history.forEach(record => {
+                    allHistory.push({
+                        date: record.date,
+                        workout: workout,
+                        time: record.time
+                    });
+                });
+            });
+
+            // 按日期排序
+            allHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            // 显示最近20条记录
+            const recentHistory = allHistory.slice(0, 20);
+
+            if (recentHistory.length === 0) {
+                list.innerHTML = '<div style="text-align: center; padding: 20px; color: #666;">暂无历史记录</div>';
+            } else {
+                recentHistory.forEach(record => {
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+
+                    const workoutNames = {
+                        gym: '健身房',
+                        plank: '平板支撑',
+                        squat: '靠墙深蹲'
+                    };
+
+                    const timeUnits = {
+                        gym: '分钟',
+                        plank: '秒',
+                        squat: '秒'
+                    };
+
+                    const date = new Date(record.date);
+                    const dateStr = date.toLocaleDateString('zh-CN');
+
+                    item.innerHTML = `
+                        <div>
+                            <div class="history-date">${dateStr}</div>
+                            <div class="history-workout">${workoutNames[record.workout]}</div>
+                        </div>
+                        <div class="history-time">${record.time} ${timeUnits[record.workout]}</div>
+                    `;
+
+                    list.appendChild(item);
+                });
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        // 更新身体数据
+        document.getElementById('updateBtn').addEventListener('click', function() {
+            const weight = parseFloat(document.getElementById('weightInput').value);
+            const height = parseFloat(document.getElementById('heightInput').value);
+
+            if (weight && height && weight > 0 && height > 0) {
+                userData.weight = weight;
+                userData.height = height;
+                userData.lastUpdated = new Date().toISOString();
+                saveData();
+                updateDisplay();
+                showSuccessMessage('身体数据已更新！');
+            } else {
+                alert('请输入有效的体重和身高数值');
+            }
+        });
+
+        // 记录训练
+        document.querySelectorAll('.record-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const workoutType = this.dataset.workout;
+                const inputId = workoutType + 'Time';
+                const timeInput = document.getElementById(inputId);
+                const time = parseInt(timeInput.value) || 0;
+
+                if (time > 0) {
+                    // 更新今日数据
+                    userData.workouts[workoutType].today = time;
+
+                    // 更新周数据
+                    userData.workouts[workoutType].week += time;
+
+                    // 更新月数据
+                    userData.workouts[workoutType].month += time;
+
+                    // 添加到历史记录
+                    userData.workouts[workoutType].history.push({
+                        date: new Date().toISOString(),
+                        time: time
+                    });
+
+                    userData.lastUpdated = new Date().toISOString();
+                    saveData();
+                    updateDisplay();
+
+                    const workoutNames = {
+                        gym: '健身房训练',
+                        plank: '平板支撑',
+                        squat: '靠墙深蹲'
+                    };
+                    showSuccessMessage(`${workoutNames[workoutType]} 已记录！`);
+
+                    // 清空输入框
+                    timeInput.value = '';
+                } else {
+                    alert('请输入有效的训练时长');
+                }
+            });
+        });
+
+        // 切换统计周期
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // 添加active类到当前标签
+                this.classList.add('active');
+
+                // 显示对应的统计
+                const period = this.dataset.period;
+                if (period === 'week') {
+                    document.getElementById('weekStats').style.display = 'grid';
+                    document.getElementById('monthStats').style.display = 'none';
+                } else {
+                    document.getElementById('weekStats').style.display = 'none';
+                    document.getElementById('monthStats').style.display = 'grid';
+                }
+            });
+        });
+
+        // 查看历史记录
+        document.getElementById('historyBtn').addEventListener('click', showHistory);
+
+        // 重置本周数据
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('确定要重置本周的训练数据吗？此操作不可撤销。')) {
+                userData.workouts.gym.week = 0;
+                userData.workouts.plank.week = 0;
+                userData.workouts.squat.week = 0;
+                userData.weekStart = getWeekStartDate();
+                saveData();
+                updateDisplay();
+                showSuccessMessage('本周数据已重置！');
+            }
+        });
+
+        // 关闭模态框
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('historyModal').style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        document.getElementById('historyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+
+            // 微信内打开提示
+            if (/MicroMessenger/i.test(navigator.userAgent)) {
+                console.log('在微信中打开');
+            }
+
+            // 添加输入框回车提交支持
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        if (this.id === 'weightInput' || this.id === 'heightInput') {
+                            document.getElementById('updateBtn').click();
+                        } else if (this.id.includes('Time')) {
+                            const workoutType = this.id.replace('Time', '');
+                            document.querySelector(`.record-btn[data-workout="${workoutType}"]`).click();
+                        }
+                    }
+                });
+            });
+
+            // 防止微信下拉刷新
+            document.body.addEventListener('touchmove', function(e) {
+                if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+        });
+    </script>
+</body>
+</html>
